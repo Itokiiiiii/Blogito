@@ -1,0 +1,12 @@
+{
+  "/_global-error/page": "/_global-error",
+  "/_not-found/page": "/_not-found",
+  "/api/auth/login/route": "/api/auth/login",
+  "/api/post/route": "/api/post",
+  "/favicon.ico/route": "/favicon.ico",
+  "/isr/page": "/isr",
+  "/page": "/",
+  "/post/[id]/page": "/post/[id]",
+  "/ssg/page": "/ssg",
+  "/ssr/page": "/ssr"
+}

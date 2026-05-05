@@ -15,10 +15,15 @@ export type Post = {
 
 export async function getPosts(): Promise<Post[]> {
   try {
+
+    //await fetch("https://google.com", options);
+
+
     const client = await clientPromise;
     const db = client.db('blog_mongodb');
     
     const posts = await db.collection('posts')
+
       .find({})
       .sort({ timestamp: -1 }) // Ordenar por los más recientes
       .toArray();
