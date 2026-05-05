@@ -1,58 +1,70 @@
 // lib/getPost.ts
+import clientPromise from './mongodb';
+
 export type Post = {
   id: number;
+  slug: string;
   title: string;
   content: string;
   image: string;
   category: string;
-  timestamp: string;
+  timestamp: string; // O Date
   readTime: number;
-  random?: number;       
+  random?: number;
 };
 
-const images = [
-  "/assets/img1.jpg",
-  "/assets/img2.jpg",
-  "/assets/img3.jpg",
-  "/assets/img4.jpg",
-  "/assets/img5.jpg",
-  "/assets/img6.jpg",
-  "/assets/img7.jpg",
-];
+export async function getPosts(): Promise<Post[]> {
+  try {
+    const client = await clientPromise;
+    const db = client.db('blog_mongodb');
+    
+    const posts = await db.collection('posts')
+      .find({})
+      .sort({ timestamp: -1 }) // Ordenar por los más recientes
+      .toArray();
 
-const categories = ["Conspiraciones", "Criptidos", "Ovnis", "Gobierno", "Misterios"];
+    return posts.map(post => ({
+      id: post.id,
+      slug: post.slug,
+      title: post.title,
+      content: post.content,
+      image: post.image,
+      category: post.category,
+      timestamp: post.timestamp,
+      readTime: post.readTime,
+      random: post.random
+    })) as Post[];
 
-const titles = [
-  "Ovni caprtado en carretear",
-  "La primera foto de Pie Grande",
-  "Los hombres de negro",
-  "La historia del Nahuelito en México",
-  "Supuesta criatura no reconocida en un lago en USA",
-  "El monstro del lago Van",
-  "Gatos fantasmmas: Existen?",
-];
-
-export async function getPosts(options?: RequestInit): Promise<Post[]> {
-  // Fetch que simula el cache de Next
-  await fetch("https://example.com", options);
-
-  return Array.from({ length: 7 }).map((_, i) => {
-    const id = i + 1;
-    return {
-      id,
-      slug: `post-${id}`,
-      title: titles[i] || `Post ${id}`,
-      content: `Contenido completo del post ${id}.`,
-      image: images[i % images.length],
-      category: categories[i % categories.length],
-      timestamp: new Date(Date.now() - i * 1000000000).toISOString(),
-      readTime: Math.floor(Math.random() * 8) + 5,
-      random: Math.random(),
-    };
-  });
+  } catch (error) {
+    console.error("Error al obtener posts de MongoDB:", error);
+    return [];
+  }
 }
 
-export async function getPostById(id: number, options?: RequestInit) {
-  const posts = await getPosts(options);
-  return posts.find((p) => p.id === id);
+export async function getPostById(id: number): Promise<Post | null> {
+  try {
+    const client = await clientPromise;
+    const db = client.db('blog_mongodb');
+    
+    // Buscamos por tu campo id numérico
+    const post = await db.collection('posts').findOne({ id: id });
+
+    if (!post) return null;
+
+    return {
+      id: post.id,
+      slug: post.slug,
+      title: post.title,
+      content: post.content,
+      image: post.image,
+      category: post.category,
+      timestamp: post.timestamp,
+      readTime: post.readTime,
+      random: post.random
+    } as Post;
+    
+  } catch (error) {
+    console.error(`Error al obtener el post ${id}:`, error);
+    return null;
+  }
 }

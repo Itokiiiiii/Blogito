@@ -1,5 +1,4 @@
 // app/post/[id]/page.tsx
-import { getPostById } from "@/lib/getPost";
 import Link from "next/link";
 import Image from "next/image";
 
@@ -9,13 +8,16 @@ export default async function PostPage({
   params: Promise<{ id: string }>;
 }) {
   const { id } = await params;
-  const postId = Number(id);
 
-  const post = await getPostById(postId, {
-    next: { revalidate: 60 }, 
-    // cache: "force-cache",     // SSG
-    // cache: "no-store",        // SSR
+
+  const res = await fetch(`http://localhost:3000/api/post`, {
+    next: { revalidate: 10 }  // CASO ISR
+    // cache: "force-cache",   // CASO SSG
+    // cache: "no-store",      // CASO SSR
   });
+
+  const posts = await res.json();
+  const post = posts.find((p: any) => p.id === Number(id));
 
   if (!post) {
     return (

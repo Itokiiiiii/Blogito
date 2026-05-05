@@ -13,7 +13,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Chiikawa Blog",
+  title: "BlogUFO",
   description: "Blog dedicado a Chiikawa y sus amigos para reales fans",
 };
 

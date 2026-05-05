@@ -1,11 +1,11 @@
 import Link from "next/link";
 import PostList from "../../components/PostList";
-import { getPosts } from "../../lib/getPost";
 
 export default async function Page() {
-    const posts = await getPosts({
-        cache: "force-cache",
+    const res = await fetch("http://localhost:3000/api/post", {
+        cache: "force-cache"
     });
+    const posts = await res.json();
 
     return (
         <main>
