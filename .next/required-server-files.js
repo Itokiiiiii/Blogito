@@ -104,7 +104,7 @@ self.__SERVER_FILES_MANIFEST={
         "transform": "lodash/{{member}}"
       }
     },
-    "outputFileTracingRoot": "/home/salas/Documentos/Blogito",
+    "outputFileTracingRoot": "/home/fatima/Sexto/Blogito",
     "cacheComponents": false,
     "cacheLife": {
       "default": {
@@ -166,7 +166,7 @@ self.__SERVER_FILES_MANIFEST={
       "proxyPrefetch": "flexible",
       "optimisticClientCache": true,
       "manualClientBasePath": false,
-      "cpus": 23,
+      "cpus": 7,
       "memoryBasedWorkersCount": false,
       "imgOptConcurrency": null,
       "imgOptTimeoutInSeconds": 7,
@@ -304,11 +304,11 @@ self.__SERVER_FILES_MANIFEST={
     "bundlePagesRouterDependencies": false,
     "configFileName": "next.config.ts",
     "turbopack": {
-      "root": "/home/salas/Documentos/Blogito"
+      "root": "/home/fatima/Sexto/Blogito"
     },
     "distDirRoot": ".next"
   },
-  "appDir": "/home/salas/Documentos/Blogito",
+  "appDir": "/home/fatima/Sexto/Blogito",
   "relativeAppDir": "",
   "files": [
     ".next/routes-manifest.json",
