@@ -1,65 +1,52 @@
-import Image from "next/image";
+// app/page.tsx
+import PostList from "@/components/PostList";
+import { getPosts } from "@/lib/getPost";
+import Link from "next/link";
 
-export default function Home() {
+export default async function Home() {
+  const posts = await getPosts({
+    cache: "force-cache", 
+  });
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <main className="min-h-screen bg-zinc-950 text-zinc-100">
+      <div className="relative h-[70vh] flex items-center justify-center overflow-hidden border-b border-zinc-800">
+        <div className="absolute inset-0 bg-[radial-gradient(at_center,#4f4f4f_0%,transparent_70%)]"></div>
+        
+        <div className="relative z-10 text-center px-6 max-w-4xl">
+          <div className="inline-block mb-4 px-6 py-2 bg-amber-500/10 border border-amber-500/30 rounded-full text-amber-400 text-sm tracking-widest">
+            Archivos Ocultos.
+          </div>
+          
+          <h1 className="text-6xl md:text-7xl font-bold mb-6 tracking-tighter">
+            La verdad<br />hoy revelada.
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          
+          <p className="text-xl text-zinc-400 max-w-2xl mx-auto mb-10">
+            Investigaciones sobre conspiraciones, criptidos y fenómenos inexplicables.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+
+          <Link
+            href="#posts"
+            className="inline-block bg-amber-500 hover:bg-amber-600 text-black font-semibold px-10 py-4 rounded-xl transition-colors"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+            EXPLORAR ARCHIOVS
+          </Link>
         </div>
-      </main>
-    </div>
+      </div>
+
+      {/* Posts Section */}
+      <div id="posts" className="max-w-7xl mx-auto px-6 py-16">
+        <div className="flex justify-between items-end mb-10">
+          <h2 className="text-4xl font-bold">Últimos Reportes</h2>
+          <Link href="/ssg" className="text-amber-400 hover:text-amber-500 transition-colors">
+            Ver todas las demos de cache
+          </Link>
+        </div>
+
+        <PostList posts={posts} />
+      </div>
+
+    </main>
   );
 }
